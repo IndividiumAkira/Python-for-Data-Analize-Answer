@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python для анализа данных - Пошаговый тест (90 вопросов)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #4a6fa5;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .progress-container {
+            margin-bottom: 25px;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: #ecf0f1;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+        }
+        
+        .question-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .question-container.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .question-block {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .question-number {
+            background-color: #3498db;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-right: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .question-text {
+            flex-grow: 1;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .lecture-info {
+            background-color: #e8f4fc;
+            padding: 8px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #2980b9;
+            display: inline-block;
+        }
+        
+        .code-snippet {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            font-size: 0.95rem;
+        }
+        
+        .options-container {
+            margin: 20px 0;
+        }
+        
+        .option {
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .option.selected {
+            background-color: #e3f2fd;
+            border-color: #2196f3;
+        }
+        
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.9;
+        }
+        
+        .option-letter {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            background-color: #6c757d;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+        
+        .option.selected .option-letter {
+            background-color: #2196f3;
+        }
+        
+        .option.correct .option-letter {
+            background-color: #28a745;
+        }
+        
+        .option.incorrect .option-letter {
+            background-color: #dc3545;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .feedback.show {
+            display: block;
+        }
+        
+        .feedback.correct {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .feedback.incorrect {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .feedback-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .feedback-title i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .correct-answer {
+            font-weight: bold;
+            color: #28a745;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #ecf0f1;
+        }
+        
+        .navigation-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .btn-prev {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-prev:hover:not(:disabled) {
+            background-color: #5a6268;
+            transform: translateY(-3px);
+        }
+        
+        .btn-next {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-next:hover:not(:disabled) {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+        }
+        
+        .btn-check {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .btn-check:hover:not(:disabled) {
+            background-color: #218838;
+            transform: translateY(-3px);
+        }
+        
+        .btn-finish {
+            background-color: #9b59b6;
+            color: white;
+        }
+        
+        .btn-finish:hover:not(:disabled) {
+            background-color: #8e44ad;
+            transform: translateY(-3px);
+        }
+        
+        .btn-reset {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .btn-reset:hover:not(:disabled) {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+        }
+        
+        .results {
+            text-align: center;
+            margin-top: 30px;
+            padding: 30px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .results.show {
+            display: block;
+        }
+        
+        .results-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: white;
+            font-weight: bold;
+            font-size: 2.5rem;
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+        }
+        
+        .results-details {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .result-stat {
+            text-align: center;
+        }
+        
+        .result-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .result-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .results-message {
+            font-size: 1.1rem;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        
+        .completion-time {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #7f8c8d;
+            border-top: 1px solid #ecf0f1;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat-box {
+                min-width: 100%;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .navigation-controls {
+                width: 100%;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .results-details {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Python для анализа данных</h1>
+            <div class="subtitle">Пошаговый тест - 90 вопросов с мгновенной проверкой</div>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-info">
+                <span>Вопрос <span id="currentQuestion">1</span> из 90</span>
+                <span id="progressPercent">1%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number" id="answeredCount">0</div>
+                <div class="stat-label">Отвечено</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="correctCount">0</div>
+                <div class="stat-label">Правильно</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="incorrectCount">0</div>
+                <div class="stat-label">Ошибок</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="scorePercentage">0%</div>
+                <div class="stat-label">Точность</div>
+            </div>
+        </div>
+        
+        <!-- Контейнер для текущего вопроса -->
+        <div id="questionDisplay"></div>
+        
+        <!-- Контейнер для результатов -->
+        <div class="results" id="resultsContainer">
+            <div class="results-title">Тест завершен!</div>
+            <div class="score-circle" id="finalScoreCircle">0%</div>
+            <div class="results-details">
+                <div class="result-stat">
+                    <div class="result-number" id="finalCorrect">0</div>
+                    <div class="result-label">Правильно</div>
+                </div>
+                <div class="result-stat">
+                    <div class="result-number" id="finalIncorrect">0</div>
+                    <div class="result-label">Ошибок</div>
+                </div>
+                <div class="result-stat">
+                    <div class="result-number" id="finalSkipped">0</div>
+                    <div class="result-label">Пропущено</div>
+                </div>
+            </div>
+            <div class="results-message" id="resultsMessage"></div>
+            <div class="completion-time" id="completionTime"></div>
+            <div class="controls" style="border-top: none; margin-top: 25px; justify-content: center;">
+                <button class="btn-reset" id="resultsResetBtn">
+                    <i class="fas fa-redo"></i> Пройти тест снова
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Пошаговый тест по курсу "Python для анализа данных" | 90 вопросов</p>
+            <p>Выберите ответ и сразу увидите результат, затем переходите к следующему вопросу</p>
+        </footer>
+    </div>
+
+    <script>
+        // Данные всех 90 вопросов
+        const quizData = [
+            // Лекция 1-2: Основы Python (13 вопросов)
+            {
+                id: 1,
+                lecture: "Лекция 1-2: Основы Python",
+                question: "What is the output of the following code?\nt = (1, 2, 3) + (4, 5)\nprint(t)",
+                options: [
+                    "(1, 2, 3, 4, 5)",
+                    "(5, 4, 3, 2, 1)",
+                    "[1, 2, 3, 4, 5]",
+                    "(1, 2, 3), (4, 5)"
+                ],
+                correct: 0
+            },
+            {
+                id: 2,
+                lecture: "Лекция 1-2: Основы Python",
+                question: "What method is used to remove a specific value from a list?",
+                options: ["remove()", "pop()", "delete()", "del"],
+                correct: 0
+            },
+            {
+                id: 3,
+                lecture: "Лекция 1-2: Основы Python",
+                question: "The ______ function returns a new sorted list from any sequence.",
+                options: ["sorted"],
+                correct: 0
+            },
+            {
+                id: 4,
+                lecture: "Лекция 1-2: Основы Python",
+                question: "The update method is used to merge one dictionary into another.",
+                options: ["True", "False"],
+                correct: 0
+            },
+            {
+                id: 5,
+                lecture: "Лекция 1-2: Основы Python",
+                question: "Which method is used to check if a dictionary contains a specific key?",
+                options: ["in", "contains()", "has_key()", "key_check()"],
+                correct: 0
+            },
+            {
+                id: 6,
+                lecture: "Лекция 1-2: Основы Python",
+                question: "The pandas library provides high-level data structures for working with structured and tabular data.",
+                options: ["True", "False"],
+                correct: 0
+            },
+            {
+                id: 7,
+                lecture: "Лекция 1-2: Основы Python",
+                question: "Which of the following is a mutable object in Python?",
+                options: ["String", "Tuple", "List", "None"],
+                correct: 2
+            },
+            {
+                id: 8,
+                lecture: "Лекция 1-2: Основы Python",
+                question: "What will be the output of this code? x = 10; y = 3; print(x // y)",
+                options: ["3.33", "3", "3.0", "4"],
+                correct: 1
+            },
+            {
+                id: 9,
+                lecture: "Лекция 1-2: Основы Python",
+                question: "Output of this code: nums = [1, 2, 3]; print(sum(nums))",
+                options: ["6", "5", "3", "Error"],
+                correct: 0
+            },
+            {
+                id: 10,
+                lecture: "Лекция 1-2: Основы Python",
+                question: "What does the following code print? a = [1, 2, 3]; print(a[::-1])",
+                options: ["[3, 2, 1]", "[1, 2, 3]", "[1, 3, 2]", "Error"],
+                correct: 0
+            },
+            {
+                id: 11,
+                lecture: "Лекция 1-2: Основы Python",
+                question: "Output of this code: d = {\"a\":1, \"b\":2}; print(d.get(\"c\", 0))",
+                options: ["0", "None", "Error", "2"],
+                correct: 0
+            },
+            {
+                id: 12,
+                lecture: "Лекция 1-2: Основы Python",
+                question: "What does the following code return? Ist = [1,2,3,4]; print(ist.index(3))",
+                options: ["2", "3", "1", "Error"],
+                correct: 0
+            },
+            {
+                id: 13,
+                lecture: "Лекция 1-2: Основы Python",
+                question: "The with statement is used to handle ______ safely and ensure they are closed properly.",
+                options: ["files"],
+                correct: 0
+            },
+            
+            // Лекция 3: NumPy Basics (6 вопросов)
+            {
+                id: 14,
+                lecture: "Лекция 3: NumPy Basics",
+                question: "Which of the following is not a valid input for creating a DataFrame?",
+                options: ["A single integer", "A dictionary of lists", "A NumPy array", "A list of dictionaries"],
+                correct: 0
+            },
+            {
+                id: 15,
+                lecture: "Лекция 3: NumPy Basics",
+                question: "What is the output of the following code?\nimport numpy as np\na = np.array([1, 2, 3])\nprint(a[1])",
+                options: ["2", "1", "3", "Error"],
+                correct: 0
+            },
+            {
+                id: 16,
+                lecture: "Лекция 3: NumPy Basics",
+                question: "What does this code print?\nimport numpy as np\na = np.array([[1, 2], [3, 4]])\nprint(a.shape)",
+                options: ["(2, 2)", "(2,", "(4,", "Error"],
+                correct: 0
+            },
+            {
+                id: 17,
+                lecture: "Лекция 3: NumPy Basics",
+                question: "Output of the following code?\nimport numpy as np\na = np.array([1, 2, 3])\nprint(a.dtype)",
+                options: ["int64", "float64", "object", "Error"],
+                correct: 0
+            },
+            {
+                id: 18,
+                lecture: "Лекция 3: NumPy Basics",
+                question: "Output of this code?\nimport numpy as np\na = np.array([1, 2, 3, 4])\nprint(np.where(a>2))",
+                options: ["(array([2,3]))", "(array([0,1]))", "[3 4]", "Error"],
+                correct: 0
+            },
+            {
+                id: 19,
+                lecture: "Лекция 3: NumPy Basics",
+                question: "What does this print?\nimport numpy as np\na = np.array([1,2,3,4])\nprint(np.unique([1,2,2,3,3,4]))",
+                options: ["[1 2 3 4]", "[1 2 2 3 3 4]", "[2 3 4]", "Error"],
+                correct: 0
+            },
+            
+            // Лекция 4: Getting Started with pandas (7 вопросов)
+            {
+                id: 20,
+                lecture: "Лекция 4: Getting Started with pandas",
+                question: "What is a key difference between a pandas Series and a DataFrame?",
+                options: [
+                    "A Series is one-dimensional, while a DataFrame is two-dimensional.",
+                    "A Series can contain multiple data types, while a DataFrame cannot.",
+                    "A DataFrame does not have indexes, while a Series always does.",
+                    "Both Series and DataFrame are always empty by default."
+                ],
+                correct: 0
+            },
+            {
+                id: 21,
+                lecture: "Лекция 4: Getting Started with pandas",
+                question: "Which method allows you to select data from a DataFrame by row and column labels?",
+                options: ["loc", "lloc", "index", "slice"],
+                correct: 0
+            },
+            {
+                id: 22,
+                lecture: "Лекция 4: Getting Started with pandas",
+                question: "What will the following code output?\nimport pandas as pd\ndata = {\"A\": [1, 2], \"B\": [3, 4]}\ndf = pd.DataFrame(data)\nprint(df.iloc[1])",
+                options: ["A 2, B 4", "A 1, B 3", "[1, 3]", "Error: No row with index 1"],
+                correct: 0
+            },
+            {
+                id: 23,
+                lecture: "Лекция 4: Getting Started with pandas",
+                question: "What will the following code output?\nimport pandas as pd\ns = pd.Series([1, 2, 3], index=[\"a\", \"b\", \"c\"])\nprint(s[\"b\"])",
+                options: ["2", "1", "\"b\"", "Error: Invalid index access"],
+                correct: 0
+            },
+            {
+                id: 24,
+                lecture: "Лекция 4: Getting Started with pandas",
+                question: "What does this code return?\nimport pandas as pd\ndf = pd.DataFrame({'A':[1,2,3], 'B':[4,5,6]})\nprint(df[df['A']>1])",
+                options: [
+                    "A B\n1 2 5\n2 3 6",
+                    "A B\n0 1 4",
+                    "[2,3]",
+                    "Error"
+                ],
+                correct: 0
+            },
+            {
+                id: 25,
+                lecture: "Лекция 4: Getting Started with pandas",
+                question: "Output of this code?\nimport pandas as pd\ndf = pd.DataFrame({'A':[1,2,3], 'B':[4,5,6]})\nprint(df.iloc[1,1])",
+                options: ["5", "2", "4", "Error"],
+                correct: 0
+            },
+            {
+                id: 26,
+                lecture: "Лекция 4: Getting Started with pandas",
+                question: "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'A':[1,2,3], 'B':[4,5,6]})\nprint(df.loc[0,'B'])",
+                options: ["4", "1", "0", "Error"],
+                correct: 0
+            },
+            
+            // Лекция 5: Data Loading, Storage and File Formats (7 вопросов)
+            {
+                id: 27,
+                lecture: "Лекция 5: Data Loading, Storage and File Formats",
+                question: "Which library is typically used to read and parse Excel files in pandas?",
+                options: ["openpyxl", "pickle", "kxml", "json"],
+                correct: 0
+            },
+            {
+                id: 28,
+                lecture: "Лекция 5: Data Loading, Storage and File Formats",
+                question: "Which pandas method writes a DataFrame to pickle format?",
+                options: ["to_pickle()", "write_pickle()", "to_binary()", "pickle_dump()"],
+                correct: 0
+            },
+            {
+                id: 29,
+                lecture: "Лекция 5: Data Loading, Storage and File Formats",
+                question: "What does this code output?\nimport pandas as pd\ndf = pd.read_csv('data.csv', thousands=',')",
+                options: [
+                    "Converts numbers like '1,000' to 1000",
+                    "Treats ',' as delimiter",
+                    "Reads all values as strings",
+                    "Error"
+                ],
+                correct: 0
+            },
+            {
+                id: 30,
+                lecture: "Лекция 5: Data Loading, Storage and File Formats",
+                question: "Output of this code?\nimport pandas as pd\ndf = pd.read_csv('data.csv', skip_blank_lines=True)",
+                options: [
+                    "Ignores blank lines in the CSV",
+                    "Reads blank lines as NaN",
+                    "Error",
+                    "Deletes CSV"
+                ],
+                correct: 0
+            },
+            {
+                id: 31,
+                lecture: "Лекция 5: Data Loading, Storage and File Formats",
+                question: "What is the output of this code?\nimport pandas as pd\ndf = pd.read_csv('data.csv', low_memory=False)",
+                options: [
+                    "Prevents dtype guessing and ensures proper memory usage",
+                    "Reads CSV in chunks",
+                    "Converts everything to string",
+                    "Error"
+                ],
+                correct: 0
+            },
+            {
+                id: 32,
+                lecture: "Лекция 5: Data Loading, Storage and File Formats",
+                question: "What does this code do?\nimport pandas as pd\ndf = pd.read_sql('SELECT * FROM table1', conn, index_col='ID')",
+                options: [
+                    "Reads SQL table and sets 'ID' as index",
+                    "Writes SQL table",
+                    "Converts SQL table to CSV",
+                    "Creates a new SQL table"
+                ],
+                correct: 0
+            },
+            {
+                id: 33,
+                lecture: "Лекция 5: Data Loading, Storage and File Formats",
+                question: "What does this code do?\nimport pandas as pd\ndf = pd.read_csv('data.csv', header=None)\nprint(df.head())",
+                options: [
+                    "Reads CSV without using the first row as header",
+                    "Reads CSV using the first row as header",
+                    "Reads only the first row",
+                    "Writes CSV without header"
+                ],
+                correct: 0
+            },
+            
+            // Лекция 6: Data Cleaning and Preparation (6 вопросов)
+            {
+                id: 34,
+                lecture: "Лекция 6: Data Cleaning and Preparation",
+                question: "How do you remove rows with all NaN values?",
+                options: [
+                    "df.dropna(how='all', inplace=True)",
+                    "Drops rows where all values are NaN",
+                    "Drops any row with NaN",
+                    "Drops column with NaN",
+                    "Fills NaN"
+                ],
+                correct: 1
+            },
+            {
+                id: 35,
+                lecture: "Лекция 6: Data Cleaning and Preparation",
+                question: "How can you strip special characters from a string column?",
+                options: [
+                    "df['col'] = df['col'].str.replace('[^a-zA-Z0-9]', '', regex=True)",
+                    "Removes all non-alphanumeric characters",
+                    "Converts to lowercase",
+                    "Converts to uppercase",
+                    "Replaces spaces with underscores"
+                ],
+                correct: 1
+            },
+            {
+                id: 36,
+                lecture: "Лекция 6: Data Cleaning and Preparation",
+                question: "Output of this code? (Код фильтрации выбросов по IQR)",
+                options: [
+                    "Filters out outliers based on IQR",
+                    "Keeps only outliers",
+                    "Drops all rows",
+                    "Error"
+                ],
+                correct: 0
+            },
+            {
+                id: 37,
+                lecture: "Лекция 6: Data Cleaning and Preparation",
+                question: "How do you replace all infinite values with NaN?",
+                options: [
+                    "import numpy as np\ndf.replace([np.inf, -np.inf], np.nan, inplace=True)",
+                    "Replaces +inf/-inf with NaN",
+                    "Drops infinite values",
+                    "Converts to zero",
+                    "Raises error"
+                ],
+                correct: 1
+            },
+            {
+                id: 38,
+                lecture: "Лекция 6: Data Cleaning and Preparation",
+                question: "What does this code do?\ndf['col'] = df['col'].str.lower()",
+                options: [
+                    "Converts all strings in the column to lowercase",
+                    "Converts to uppercase",
+                    "Strips spaces",
+                    "Deletes column"
+                ],
+                correct: 0
+            },
+            {
+                id: 39,
+                lecture: "Лекция 6: Data Cleaning and Preparation",
+                question: "How can you remove columns with more than 50% missing values?",
+                options: [
+                    "df.dropna(thresh=len(df)*0.5, axis=1, inplace=True)",
+                    "Drops columns with more than 50% NaN",
+                    "Drops rows with >50% NaN",
+                    "Replaces NaN with 0",
+                    "Keeps only rows with >50% non-NaN"
+                ],
+                correct: 1
+            },
+            
+            // Лекция 7: Data Wrangling: Join, Combine and Reshape (9 вопросов)
+            {
+                id: 40,
+                lecture: "Лекция 7: Data Wrangling: Join, Combine and Reshape",
+                question: "What does this code produce?\npd.concat([df1, df2], axis=0, ignore_index=True)",
+                options: [
+                    "Stacks df1 and df2 vertically and resets the index",
+                    "Stacks horizontally",
+                    "Performs a merge",
+                    "Produces an error"
+                ],
+                correct: 0
+            },
+            {
+                id: 41,
+                lecture: "Лекция 7: Data Wrangling: Join, Combine and Reshape",
+                question: "What is the result of this code?\npd.melt(df, id_vars=['X'])",
+                options: [
+                    "Keeps 'X' fixed and unpivots 'Y' into long format",
+                    "Keeps 'Y' fixed and unpivots 'X'",
+                    "Drops column 'Y'",
+                    "Produces an error"
+                ],
+                correct: 0
+            },
+            {
+                id: 42,
+                lecture: "Лекция 7: Data Wrangling: Join, Combine and Reshape",
+                question: "What does this code do?\npd.merge(df1, df2, how='outer', on='key')",
+                options: [
+                    "Outer join: keeps all keys from both DataFrames, fills missing with NaN",
+                    "Left join",
+                    "Inner join",
+                    "Right join"
+                ],
+                correct: 0
+            },
+            {
+                id: 43,
+                lecture: "Лекция 7: Data Wrangling: Join, Combine and Reshape",
+                question: "Output of this code? (pivot)",
+                options: [
+                    "Reshapes from long to wide format with 'id' as index",
+                    "Reshapes from wide to long",
+                    "Drops column 'value'",
+                    "Produces an error"
+                ],
+                correct: 0
+            },
+            {
+                id: 44,
+                lecture: "Лекция 7: Data Wrangling: Join, Combine and Reshape",
+                question: "What is the difference between merge and concat?",
+                options: [
+                    "merge joins based on columns or keys, concat stacks DataFrames along axis",
+                    "merge concatenates, concat joins",
+                    "Both do the same thing",
+                    "merge deletes duplicates, concat does not"
+                ],
+                correct: 0
+            },
+            {
+                id: 45,
+                lecture: "Лекция 7: Data Wrangling: Join, Combine and Reshape",
+                question: "How can you reorder levels in a MultiIndex?\ndf.reorder_levels([1,0])",
+                options: [
+                    "Switches the positions of the levels",
+                    "Sorts the index",
+                    "Drops a level",
+                    "Creates a new column"
+                ],
+                correct: 0
+            },
+            {
+                id: 46,
+                lecture: "Лекция 7: Data Wrangling: Join, Combine and Reshape",
+                question: "What is the key difference between reorder_levels() and swaplevel() in hierarchical indexing?",
+                options: [
+                    "reorder_levels() allows arbitrary reordering of index levels, while swaplevel() only swaps two levels",
+                    "swaplevel() can reorder multiple levels, while reorder_levels() swaps levels",
+                    "reorder_levels() can be used on non-hierarchical indexes, while swaplevel() cannot",
+                    "swaplevel() requires specifying all levels, while reorder_levels() defaults to the first two"
+                ],
+                correct: 0
+            },
+            {
+                id: 47,
+                lecture: "Лекция 7: Data Wrangling: Join, Combine and Reshape",
+                question: "In a merge() operation, what does the how='outer' parameter do?",
+                options: [
+                    "Performs a union of the keys from both DataFrames, including all rows from both",
+                    "Includes only rows with keys present in both DataFrames",
+                    "Includes rows from the left DataFrame only",
+                    "Includes rows from the right DataFrame only"
+                ],
+                correct: 0
+            },
+            {
+                id: 48,
+                lecture: "Лекция 7: Data Wrangling: Join, Combine and Reshape",
+                question: "Output of this code?\ndf.loc['A'] (где df имеет MultiIndex)",
+                options: [
+                    "Selects all rows where first level of MultiIndex is 'A'",
+                    "Selects rows where second level is 'A'",
+                    "Returns columns named 'A'",
+                    "Produces an error"
+                ],
+                correct: 0
+            },
+            
+            // Лекция 8: Visualizations and plotting (8 вопросов)
+            {
+                id: 49,
+                lecture: "Лекция 8: Visualizations and plotting",
+                question: "How do you rotate y-axis tick labels?",
+                options: [
+                    "plt.yticks(rotation=90)",
+                    "Rotates y-axis labels by 90 degrees",
+                    "Rotates x-axis",
+                    "Rotates plot",
+                    "Produces an error"
+                ],
+                correct: 1
+            },
+            {
+                id: 50,
+                lecture: "Лекция 8: Visualizations and plotting",
+                question: "How do you change bar width in a bar plot?",
+                options: [
+                    "df['A'].value_counts().plot.bar(width=0.3)",
+                    "Sets bar width to 0.3",
+                    "Sets spacing",
+                    "Changes color",
+                    "Produces an error"
+                ],
+                correct: 1
+            },
+            {
+                id: 51,
+                lecture: "Лекция 8: Visualizations and plotting",
+                question: "How do you plot a histogram with normalized frequencies?",
+                options: [
+                    "df['A'].plot.hist(density=True)",
+                    "Plots histogram normalized to form a probability density",
+                    "Plots raw counts",
+                    "Plots line plot",
+                    "Produces an error"
+                ],
+                correct: 1
+            },
+            {
+                id: 52,
+                lecture: "Лекция 8: Visualizations and plotting",
+                question: "Which parameters control the spacing between subplots in matplotlib?",
+                options: [
+                    "wspace and hspace",
+                    "width_space and height_space",
+                    "subplot_space and grid_space",
+                    "padding_x and padding_y"
+                ],
+                correct: 0
+            },
+            {
+                id: 53,
+                lecture: "Лекция 8: Visualizations and plotting",
+                question: "What is the default behavior for connecting points in a matplotlib line plot?",
+                options: [
+                    "Linear interpolation",
+                    "Cubic interpolation",
+                    "Step-wise connection",
+                    "No connection"
+                ],
+                correct: 0
+            },
+            {
+                id: 54,
+                lecture: "Лекция 8: Visualizations and plotting",
+                question: "Which function is used to set the x-axis label in matplotlib?",
+                options: ["set_xlabel()", "set_xlim()", "set_xticks()", "set_title()"],
+                correct: 0
+            },
+            {
+                id: 55,
+                lecture: "Лекция 8: Visualizations and plotting",
+                question: "Which function is used to create a legend in a plot?",
+                options: ["plt.legend()", "plt.show_legend()", "plt.add_legend()", "plt.legend_box()"],
+                correct: 0
+            },
+            {
+                id: 56,
+                lecture: "Лекция 8: Visualizations and plotting",
+                question: "How can you customize the row and column variables in a seaborn FacetGrid?",
+                options: [
+                    "Pass them to the row and col parameters of sns.FacetGrid()",
+                    "Set them using grid.set_rows() and grid.set_cols()",
+                    "Define them in the facet_vars parameter of FacetGrid()",
+                    "Use the rows and columns parameters in FacetGrid()"
+                ],
+                correct: 0
+            },
+            
+            // Лекция 9: Grouping and Aggregation (10 вопросов)
+            {
+                id: 57,
+                lecture: "Лекция 9: Grouping and Aggregation",
+                question: "What happens to missing values in a group key during a GroupBy operation?",
+                options: [
+                    "They are excluded from the result",
+                    "They are replaced with zeros",
+                    "They are included as a separate group",
+                    "An error is raised"
+                ],
+                correct: 0
+            },
+            {
+                id: 58,
+                lecture: "Лекция 9: Grouping and Aggregation",
+                question: "When grouping by multiple keys, what is the type of the first element in the group tuple?",
+                options: [
+                    "A tuple of key values",
+                    "A single key value",
+                    "A pandas DataFrame",
+                    "A list of grouped rows"
+                ],
+                correct: 0
+            },
+            {
+                id: 59,
+                lecture: "Лекция 9: Grouping and Aggregation",
+                question: "What does grouping by a dictionary in pandas achieve?",
+                options: [
+                    "Maps specific values to group names",
+                    "Creates hierarchical groups",
+                    "Applies multiple aggregation functions",
+                    "Splits groups by index levels"
+                ],
+                correct: 0
+            },
+            {
+                id: 60,
+                lecture: "Лекция 9: Grouping and Aggregation",
+                question: "What does the GroupBy object return when iterated over?",
+                options: [
+                    "Tuples containing the group key and group data",
+                    "Only the group key",
+                    "Only the group data",
+                    "Lists of grouped rows"
+                ],
+                correct: 0
+            },
+            {
+                id: 61,
+                lecture: "Лекция 9: Grouping and Aggregation",
+                question: "How do you apply different aggregations to different columns?",
+                options: [
+                    "df.groupby('Category').agg({'Value':'sum','Score':'max'})",
+                    "Aggregates Value by sum and Score by max per group",
+                    "Aggregates all by sum",
+                    "Aggregates all by max",
+                    "Produces an error"
+                ],
+                correct: 1
+            },
+            {
+                id: 62,
+                lecture: "Лекция 9: Grouping and Aggregation",
+                question: "How do you pivot with multiple index and columns?",
+                options: [
+                    "pd.pivot_table(df, index=['Category','SubCategory'], columns='Region', values='Value', aggfunc='sum')",
+                    "Creates hierarchical index and columns, aggregating sum",
+                    "Creates flat index",
+                    "Drops Region",
+                    "Produces an error"
+                ],
+                correct: 1
+            },
+            {
+                id: 63,
+                lecture: "Лекция 9: Grouping and Aggregation",
+                question: "How do you count occurrences in crosstab?",
+                options: [
+                    "pd.crosstab(df['Category'], df['SubCategory'])",
+                    "Counts frequency of each Category/SubCategory combination",
+                    "Sums values",
+                    "Computes mean",
+                    "Produces an error"
+                ],
+                correct: 1
+            },
+            {
+                id: 64,
+                lecture: "Лекция 9: Grouping and Aggregation",
+                question: "How do you count unique values per group?",
+                options: [
+                    "df.groupby('Category')['SubCategory'].nunique()",
+                    "Returns number of unique SubCategory values per Category",
+                    "Returns total count",
+                    "Returns mean",
+                    "Produces an error"
+                ],
+                correct: 1
+            },
+            {
+                id: 65,
+                lecture: "Лекция 9: Grouping and Aggregation",
+                question: "Output of this code?\ndf.groupby('Category')['Value'].agg(['sum','count','mean'])",
+                options: [
+                    "Returns sum, count, and mean for each category",
+                    "Returns sum only",
+                    "Returns mean only",
+                    "Produces an error"
+                ],
+                correct: 0
+            },
+            {
+                id: 66,
+                lecture: "Лекция 9: Grouping and Aggregation",
+                question: "How do you apply multiple aggregations and rename columns?",
+                options: [
+                    "df.groupby('Category')['Value'].agg(Total='sum', Average='mean')",
+                    "Returns grouped aggregation with renamed columns",
+                    "Produces error in older pandas versions",
+                    "Aggregates sum only",
+                    "Aggregates mean only"
+                ],
+                correct: 1
+            },
+            
+            // Лекция 10: Time Series (15 вопросов)
+            {
+                id: 67,
+                lecture: "Лекция 10: Time Series",
+                question: "What will pd.to_datetime([\"2018-02-29\"]) return?",
+                options: [
+                    "A ValueError due to an invalid date",
+                    "NaT for the invalid date",
+                    "A datetime object representing February 28, 2018",
+                    "An empty DataFrame"
+                ],
+                correct: 0
+            },
+            {
+                id: 68,
+                lecture: "Лекция 10: Time Series",
+                question: "When assembling datetime objects using pd.to_datetime(df), what happens if a column is missing (e.g., \"hour\")?",
+                options: [
+                    "The missing column is filled with default values (e.g., 0 for hours)",
+                    "An error is raised due to the missing column",
+                    "The operation skips rows with missing columns",
+                    "The DataFrame is converted without the missing field"
+                ],
+                correct: 0
+            },
+            {
+                id: 69,
+                lecture: "Лекция 10: Time Series",
+                question: "Which parameter in pd.to_datetime() allows you to set the timezone of the resulting datetime objects?",
+                options: ["uto", "tz", "timezone", "localize"],
+                correct: 1
+            },
+            {
+                id: 70,
+                lecture: "Лекция 10: Time Series",
+                question: "What happens if the freq=\"infer\" parameter fails to determine a consistent frequency?",
+                options: [
+                    "A ValueError is raised",
+                    "The index is created without a frequency",
+                    "The freq parameter defaults to daily",
+                    "A warning is issued"
+                ],
+                correct: 0
+            },
+            {
+                id: 71,
+                lecture: "Лекция 10: Time Series",
+                question: "Which format string correctly parses \"12-11-2010 00:00\"?",
+                options: [
+                    "\"%d-%m-%Y %H:%M\"",
+                    "\"%Y-%m-%d %H:%M\"",
+                    "\"%d-%m-%Y %H:%M\"",
+                    "\"%m-%d-%Y %H:%M\""
+                ],
+                correct: 0
+            },
+            {
+                id: 72,
+                lecture: "Лекция 10: Time Series",
+                question: "What does the freq=\"M\" parameter specify in pd.date_range()?",
+                options: [
+                    "Monthly frequency",
+                    "Minute-based frequency",
+                    "Monday-based weekly frequency",
+                    "Milliseconds frequency"
+                ],
+                correct: 0
+            },
+            {
+                id: 73,
+                lecture: "Лекция 10: Time Series",
+                question: "Which method converts a pandas period series back to timestamps?",
+                options: ["to_timestamp()", "to_period()", "to_datetime()", "to_dates()"],
+                correct: 0
+            },
+            {
+                id: 74,
+                lecture: "Лекция 10: Time Series",
+                question: "How do you forward-fill missing timestamps after resampling? df.resample('H').fill()",
+                options: [
+                    "Fills NaNs using previous available value",
+                    "Fills with zero",
+                    "Drops missing",
+                    "Produces error"
+                ],
+                correct: 0
+            },
+            {
+                id: 75,
+                lecture: "Лекция 10: Time Series",
+                question: "How do you compute rolling correlation between two series? df['value'].rolling(5).corr(df['other'])",
+                options: [
+                    "Returns rolling correlation over 5-row window",
+                    "Returns covariance",
+                    "Returns sum",
+                    "Produces error"
+                ],
+                correct: 0
+            },
+            {
+                id: 76,
+                lecture: "Лекция 10: Time Series",
+                question: "How do you shift values using a time offset?\ndf['value'].shift(freq=pd.DateOffset(days=3))",
+                options: [
+                    "Shifts values 3 days along the datetime index",
+                    "Shifts by 3 rows",
+                    "Drops rows",
+                    "Produces error"
+                ],
+                correct: 0
+            },
+            {
+                id: 77,
+                lecture: "Лекция 10: Time Series",
+                question: "How do you create a business day date range?\npd.date_range('2020-01-01','2020-01-10', freq='B')",
+                options: [
+                    "Returns dates skipping weekends",
+                    "Returns all days",
+                    "Returns only weekends",
+                    "Produces error"
+                ],
+                correct: 0
+            },
+            {
+                id: 78,
+                lecture: "Лекция 10: Time Series",
+                question: "How do you shift dates with month-end offset?\ndf.index + pd.offsets.MonthEnd()",
+                options: [
+                    "Shifts each date to the end of month",
+                    "Shifts to month start",
+                    "Produces error",
+                    "Drops index"
+                ],
+                correct: 0
+            },
+            {
+                id: 79,
+                lecture: "Лекция 10: Time Series",
+                question: "How do you shift by custom business days?\ndf.index + pd.offsets.BDay(5)",
+                options: [
+                    "Moves index 5 business days forward",
+                    "Moves 5 calendar days",
+                    "Produces error",
+                    "Shifts values"
+                ],
+                correct: 0
+            },
+            {
+                id: 80,
+                lecture: "Лекция 10: Time Series",
+                question: "How do you backward-fill missing timestamps after upsampling?\ndf.resample('H').bfill()",
+                options: [
+                    "Fills NaNs using next valid value",
+                    "Fills with zero",
+                    "Drops rows",
+                    "Produces an error"
+                ],
+                correct: 0
+            },
+            {
+                id: 81,
+                lecture: "Лекция 10: Time Series",
+                question: "How do you shift values by 2 periods with shift?\ndf['value'].shift(2)",
+                options: [
+                    "Moves values down 2 rows",
+                    "Shifts index",
+                    "Drops rows",
+                    "Produces an error"
+                ],
+                correct: 0
+            },
+            
+            // Лекция 12: Advanced pandas (5 вопросов)
+            {
+                id: 82,
+                lecture: "Лекция 12: Advanced pandas",
+                question: "Output of this code?\ndf = pd.DataFrame({'A':[1,2,3], 'B':[4,5,6]})\ndf.applymap(lambda x: x**2)",
+                options: [
+                    "A B\n0 1 16\n1 4 25\n2 9 36",
+                    "A B\n0 1 4\n1 2 5\n2 3 6",
+                    "Produces error"
+                ],
+                correct: 0
+            },
+            {
+                id: 83,
+                lecture: "Лекция 12: Advanced pandas",
+                question: "Output of this code?\ndf = pd.DataFrame({'A':[1,2,3]})\ndf.transform(lambda x: x*3)",
+                options: [
+                    "A\n0 3\n1 6\n2 9",
+                    "A\n0 1\n1 2\n2 3",
+                    "Produces error",
+                    "Returns a Series"
+                ],
+                correct: 0
+            },
+            {
+                id: 84,
+                lecture: "Лекция 12: Advanced pandas",
+                question: "What does transform return?",
+                options: [
+                    "Same shape as input DataFrame or Series",
+                    "Always a single value per column",
+                    "Always a single scalar",
+                    "Produces error"
+                ],
+                correct: 0
+            },
+            {
+                id: 85,
+                lecture: "Лекция 12: Advanced pandas",
+                question: "What happens if you use map on a DataFrame?",
+                options: [
+                    "Produces an error; map works on Series",
+                    "Applies to all elements",
+                    "Applies only to first column",
+                    "Converts DataFrame to Series"
+                ],
+                correct: 0
+            },
+            {
+                id: 86,
+                lecture: "Лекция 12: Advanced pandas",
+                question: "How do you convert a column to categorical?",
+                options: [
+                    "df['col'] = df['col'].astype('category')",
+                    "Converts the column to categorical type",
+                    "Converts to string",
+                    "Converts to numeric",
+                    "Produces an error"
+                ],
+                correct: 1
+            },
+            
+            // Лекция 13: Statistics and practical questions (4 вопроса)
+            {
+                id: 87,
+                lecture: "Лекция 13: Statistics and practical questions",
+                question: "What is z-score?",
+                options: [
+                    "Number of standard deviations a value is from the mean",
+                    "Difference between median and mean",
+                    "Ratio of max to min",
+                    "Range of data"
+                ],
+                correct: 0
+            },
+            {
+                id: 88,
+                lecture: "Лекция 13: Statistics and practical questions",
+                question: "Output of this code? (zscore)",
+                options: [
+                    "array([-1.41421356, -0.70710678, 0., 0.70710678, 1.41421356])",
+                    "array([1,2,3,4,5])",
+                    "array([0,0,0,0,0])",
+                    "Produces error"
+                ],
+                correct: 0
+            },
+            {
+                id: 89,
+                lecture: "Лекция 13: Statistics and practical questions",
+                question: "What will be the output of this code? (correlation Kendall)",
+                options: [
+                    "A B\nA 1.0 -1.0\nB -1.0 1.0",
+                    "A B\nA 1.0 1.0\nB 1.0 1.0",
+                    "Produces error",
+                    "A B\nA 0.5 -0.5\nB -0.5 0.5"
+                ],
+                correct: 0
+            },
+            {
+                id: 90,
+                lecture: "Лекция 13: Statistics and practical questions",
+                question: "What will be the output of this code? (value_counts normalize)",
+                options: [
+                    "4 0.4\n3 0.3\n2 0.2\n1 0.1\ndtype: float64",
+                    "4 4\n3 3\n2 2\n1 1\ndtype: int64",
+                    "Produces error",
+                    "1 0.1\n2 0.2\n3 0.3\n4 0.4"
+                ],
+                correct: 0
+            }
+        ];
+
+        // Состояние теста
+        let currentQuestionIndex = 0;
+        let userAnswers = Array(quizData.length).fill(null);
+        let startTime = null;
+        let timerInterval = null;
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            startTime = new Date();
+            loadQuestion(currentQuestionIndex);
+            startTimer();
+            
+            // Обработчики кнопок
+            document.getElementById('resultsResetBtn').addEventListener('click', resetQuiz);
+        });
+
+        // Загрузка вопроса
+        function loadQuestion(index) {
+            const question = quizData[index];
+            
+            // Обновляем информацию о прогрессе
+            document.getElementById('currentQuestion').textContent = index + 1;
+            const progressPercent = Math.round(((index + 1) / quizData.length) * 100);
+            document.getElementById('progressPercent').textContent = `${progressPercent}%`;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+            
+            // Создаем HTML для вопроса
+            let questionHTML = `
+                <div class="question-container active">
+                    <div class="lecture-info">${question.lecture}</div>
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">${question.id}</div>
+                            <div class="question-text">`;
+            
+            // Проверяем, содержит ли вопрос код
+            if (question.question.includes('\n')) {
+                const lines = question.question.split('\n');
+                questionHTML += lines.map((line, i) => {
+                    if (i === 0) return `<div>${line}</div>`;
+                    return `<div class="code-snippet">${line}</div>`;
+                }).join('');
+            } else {
+                questionHTML += question.question;
+            }
+            
+            questionHTML += `</div>
+                        </div>
+                        <div class="options-container">`;
+            
+            // Добавляем варианты ответов
+            question.options.forEach((option, optionIndex) => {
+                const isSelected = userAnswers[index] === optionIndex;
+                const isCorrect = optionIndex === question.correct;
+                const isIncorrect = userAnswers[index] !== null && userAnswers[index] === optionIndex && optionIndex !== question.correct;
+                
+                let optionClass = 'option';
+                if (isSelected) optionClass += ' selected';
+                if (userAnswers[index] !== null && isCorrect) optionClass += ' correct';
+                if (isIncorrect) optionClass += ' incorrect';
+                if (userAnswers[index] !== null) optionClass += ' disabled';
+                
+                questionHTML += `
+                    <div class="${optionClass}" data-option-index="${optionIndex}">
+                        <div class="option-letter">${String.fromCharCode(65 + optionIndex)}</div>
+                        <div class="option-text">${option}</div>
+                    </div>
+                `;
+            });
+            
+            questionHTML += `</div>`;
+            
+            // Добавляем обратную связь, если ответ дан
+            if (userAnswers[index] !== null) {
+                const isCorrect = userAnswers[index] === question.correct;
+                const feedbackClass = isCorrect ? 'feedback correct' : 'feedback incorrect';
+                const icon = isCorrect ? 'fa-check-circle' : 'fa-times-circle';
+                const title = isCorrect ? 'Правильно!' : 'Неправильно!';
+                
+                questionHTML += `
+                    <div class="${feedbackClass} show">
+                        <div class="feedback-title"><i class="fas ${icon}"></i> ${title}</div>
+                        <div>${isCorrect ? 'Отличная работа!' : 'Правильный ответ:'}</div>
+                        ${!isCorrect ? `<div class="correct-answer">${question.options[question.correct]}</div>` : ''}
+                    </div>
+                `;
+            }
+            
+            questionHTML += `</div>`;
+            
+            // Добавляем кнопки управления
+            const isLastQuestion = index === quizData.length - 1;
+            const hasAnswer = userAnswers[index] !== null;
+            
+            questionHTML += `
+                <div class="controls">
+                    <div class="navigation-controls">
+                        <button class="btn-prev" id="prevBtn" ${index === 0 ? 'disabled' : ''}>
+                            <i class="fas fa-arrow-left"></i> Предыдущий
+                        </button>
+                        <button class="btn-next" id="nextBtn" ${isLastQuestion && hasAnswer ? '' : 'disabled'}>
+                            ${isLastQuestion ? 'Завершить тест' : 'Следующий вопрос'} <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    ${!hasAnswer ? `
+                        <button class="btn-check" id="checkBtn">
+                            <i class="fas fa-check-circle"></i> Проверить ответ
+                        </button>
+                    ` : ''}
+                </div>
+            `;
+            
+            document.getElementById('questionDisplay').innerHTML = questionHTML;
+            
+            // Добавляем обработчики событий
+            if (!hasAnswer) {
+                // Обработчики для выбора вариантов
+                document.querySelectorAll('.option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        if (userAnswers[index] === null) {
+                            selectOption(index, parseInt(this.dataset.optionIndex));
+                        }
+                    });
+                });
+                
+                // Обработчик для кнопки проверки
+                document.getElementById('checkBtn').addEventListener('click', function() {
+                    checkAnswer(index);
+                });
+            }
+            
+            // Обработчики для кнопок навигации
+            document.getElementById('prevBtn').addEventListener('click', function() {
+                if (index > 0) {
+                    currentQuestionIndex--;
+                    loadQuestion(currentQuestionIndex);
+                }
+            });
+            
+            document.getElementById('nextBtn').addEventListener('click', function() {
+                if (index < quizData.length - 1) {
+                    currentQuestionIndex++;
+                    loadQuestion(currentQuestionIndex);
+                } else {
+                    finishTest();
+                }
+            });
+            
+            // Обновляем статистику
+            updateStats();
+        }
+
+        // Выбор варианта ответа
+        function selectOption(questionIndex, optionIndex) {
+            // Сбрасываем предыдущий выбор
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Отмечаем выбранный вариант
+            const selectedOption = document.querySelector(`.option[data-option-index="${optionIndex}"]`);
+            selectedOption.classList.add('selected');
+            
+            // Сохраняем ответ
+            userAnswers[questionIndex] = optionIndex;
+            
+            // Активируем кнопку "Следующий вопрос" если это последний вопрос
+            if (questionIndex === quizData.length - 1) {
+                document.getElementById('nextBtn').disabled = false;
+            }
+        }
+
+        // Проверка ответа
+        function checkAnswer(questionIndex) {
+            if (userAnswers[questionIndex] === null) {
+                alert('Пожалуйста, выберите ответ перед проверкой');
+                return;
+            }
+            
+            const question = quizData[questionIndex];
+            const isCorrect = userAnswers[questionIndex] === question.correct;
+            
+            // Обновляем стили вариантов
+            document.querySelectorAll('.option').forEach(option => {
+                const optionIndex = parseInt(option.dataset.optionIndex);
+                option.classList.add('disabled');
+                
+                if (optionIndex === question.correct) {
+                    option.classList.add('correct');
+                }
+                
+                if (optionIndex === userAnswers[questionIndex] && !isCorrect) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            // Показываем обратную связь
+            const feedbackClass = isCorrect ? 'feedback correct' : 'feedback incorrect';
+            const icon = isCorrect ? 'fa-check-circle' : 'fa-times-circle';
+            const title = isCorrect ? 'Правильно!' : 'Неправильно!';
+            
+            const feedbackHTML = `
+                <div class="${feedbackClass} show">
+                    <div class="feedback-title"><i class="fas ${icon}"></i> ${title}</div>
+                    <div>${isCorrect ? 'Отличная работа!' : 'Правильный ответ:'}</div>
+                    ${!isCorrect ? `<div class="correct-answer">${question.options[question.correct]}</div>` : ''}
+                </div>
+            `;
+            
+            document.querySelector('.question-block').insertAdjacentHTML('beforeend', feedbackHTML);
+            
+            // Обновляем кнопки
+            document.getElementById('checkBtn').style.display = 'none';
+            document.getElementById('nextBtn').disabled = false;
+            
+            // Обновляем статистику
+            updateStats();
+        }
+
+        // Обновление статистики
+        function updateStats() {
+            let answered = 0;
+            let correct = 0;
+            let incorrect = 0;
+            
+            userAnswers.forEach((answer, index) => {
+                if (answer !== null) {
+                    answered++;
+                    if (answer === quizData[index].correct) {
+                        correct++;
+                    } else {
+                        incorrect++;
+                    }
+                }
+            });
+            
+            document.getElementById('answeredCount').textContent = answered;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('incorrectCount').textContent = incorrect;
+            
+            const scorePercentage = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+            document.getElementById('scorePercentage').textContent = `${scorePercentage}%`;
+        }
+
+        // Завершение теста
+        function finishTest() {
+            clearInterval(timerInterval);
+            
+            const endTime = new Date();
+            const timeDiff = endTime - startTime;
+            const minutes = Math.floor(timeDiff / 60000);
+            const seconds = Math.floor((timeDiff % 60000) / 1000);
+            
+            let answered = 0;
+            let correct = 0;
+            let incorrect = 0;
+            
+            userAnswers.forEach((answer, index) => {
+                if (answer !== null) {
+                    answered++;
+                    if (answer === quizData[index].correct) {
+                        correct++;
+                    } else {
+                        incorrect++;
+                    }
+                }
+            });
+            
+            const skipped = quizData.length - answered;
+            const totalScore = Math.round((correct / quizData.length) * 100);
+            
+            // Обновляем результаты
+            document.getElementById('finalCorrect').textContent = correct;
+            document.getElementById('finalIncorrect').textContent = incorrect;
+            document.getElementById('finalSkipped').textContent = skipped;
+            document.getElementById('finalScoreCircle').textContent = `${totalScore}%`;
+            
+            // Формируем сообщение
+            let message = '';
+            if (totalScore >= 90) {
+                message = '<strong>Отличный результат!</strong> Вы отлично знаете материал.';
+            } else if (totalScore >= 70) {
+                message = '<strong>Хороший результат!</strong> Вы хорошо разбираетесь в теме.';
+            } else if (totalScore >= 50) {
+                message = '<strong>Удовлетворительный результат.</strong> Есть что повторить.';
+            } else {
+                message = '<strong>Вам нужно повторить материал.</strong> Рекомендуем пройти курс еще раз.';
+            }
+            
+            message += `<br><br>Вы ответили правильно на ${correct} из ${quizData.length} вопросов.`;
+            
+            if (skipped > 0) {
+                message += `<br>Пропущено вопросов: ${skipped}.`;
+            }
+            
+            document.getElementById('resultsMessage').innerHTML = message;
+            document.getElementById('completionTime').textContent = `Время выполнения: ${minutes} мин ${seconds} сек`;
+            
+            // Показываем результаты
+            document.getElementById('questionDisplay').innerHTML = '';
+            document.getElementById('resultsContainer').classList.add('show');
+            
+            // Прокручиваем к результатам
+            document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Сброс теста
+        function resetQuiz() {
+            if (confirm('Вы уверены, что хотите начать тест заново? Все ваши ответы будут сброшены.')) {
+                currentQuestionIndex = 0;
+                userAnswers = Array(quizData.length).fill(null);
+                startTime = new Date();
+                
+                // Скрываем результаты
+                document.getElementById('resultsContainer').classList.remove('show');
+                
+                // Загружаем первый вопрос
+                loadQuestion(currentQuestionIndex);
+                startTimer();
+                
+                // Прокручиваем в начало
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Таймер
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                // Таймер работает в фоне
+            }, 1000);
+        }
+
+        // Добавляем обработку клавиш
+        document.addEventListener('keydown', function(event) {
+            // Стрелка влево - предыдущий вопрос
+            if (event.key === 'ArrowLeft' && currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+            
+            // Стрелка вправо - следующий вопрос
+            if (event.key === 'ArrowRight' && currentQuestionIndex < quizData.length - 1 && userAnswers[currentQuestionIndex] !== null) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            }
+            
+            // Enter - проверка ответа
+            if (event.key === 'Enter' && userAnswers[currentQuestionIndex] === null) {
+                const checkBtn = document.getElementById('checkBtn');
+                if (checkBtn) checkBtn.click();
+            }
+            
+            // 1-9 - выбор варианта ответа
+            if (event.key >= '1' && event.key <= '9' && userAnswers[currentQuestionIndex] === null) {
+                const optionIndex = parseInt(event.key) - 1;
+                if (optionIndex < quizData[currentQuestionIndex].options.length) {
+                    selectOption(currentQuestionIndex, optionIndex);
+                }
+            }
+            
+            // A-D - выбор варианта ответа
+            if (event.key >= 'a' && event.key <= 'z' && userAnswers[currentQuestionIndex] === null) {
+                const optionIndex = event.key.charCodeAt(0) - 97; // a=0, b=1, c=2, d=3...
+                if (optionIndex < quizData[currentQuestionIndex].options.length) {
+                    selectOption(currentQuestionIndex, optionIndex);
+                }
+            }
+            
+            // A-D (верхний регистр) - выбор варианта ответа
+            if (event.key >= 'A' && event.key <= 'Z' && userAnswers[currentQuestionIndex] === null) {
+                const optionIndex = event.key.charCodeAt(0) - 65; // A=0, B=1, C=2, D=3...
+                if (optionIndex < quizData[currentQuestionIndex].options.length) {
+                    selectOption(currentQuestionIndex, optionIndex);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
